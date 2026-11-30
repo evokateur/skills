@@ -1,6 +1,6 @@
 # hrvst recipes
 
-Prerequisite: `hrvst` must work in the Claude Code sandbox, and `"sandbox": {"excludedCommands": ["hrvst *"]}` in `~/.claude/settings.json` is one way of doing it. Inside the sandbox it fails with "fetch failed", because Node's built-in `fetch` ignores the sandbox's `HTTPS_PROXY`. The exclusion only applies when the whole call is `hrvst …`, so don't pipe the output, chain commands, or `cd` first. Use `--fields` (dotted paths such as `task.name` work) and `--output json|table` to shape the output.
+Prerequisite: in the Claude Code sandbox, `hrvst` fails with "fetch failed" because Node's built-in `fetch` ignores the sandbox's `HTTPS_PROXY`. On Node 24.5+ or 22.21+, setting `NODE_USE_ENV_PROXY=1` in the `env` block of `~/.claude/settings.json` fixes it, and `NO_UPDATE_NOTIFIER=1` silences the "update check failed" box (the sandbox blocks writes to `~/.config`). Check with `echo $NODE_USE_ENV_PROXY` and `node --version`. With both set, `hrvst` runs sandboxed and can be piped and chained. The sandbox still blocks writes to `~/.hrvst/`, so some commands (seen with `alias list`) print their output and then fail with `EPERM … session.json`. API writes (`time-entries create`/`update`) worked regardless. Use `--fields` (dotted paths such as `task.name` work) and `--output json|table` to shape the output.
 
 ## Check the last time entry
 
@@ -19,7 +19,7 @@ hrvst tasks create --name "$TASK_NAME" --billable_by_default false --fields id,n
 hrvst projects task-assignments create --project_id "$PROJECT_ID" --task_id "$TASK_ID" --billable false --fields id,project.name,task.name
 ```
 
-Run each command as its own call. Tasks are account-wide, and a task must be assigned to a project before entries can use it. Personal projects are tracked as tasks under the "Dev Learning" project. Verified.
+Tasks are account-wide, and a task must be assigned to a project before entries can use it. Personal projects are tracked as tasks under the "Dev Learning" project. Verified.
 
 ## Change the task of a time entry
 
@@ -48,7 +48,7 @@ hrvst alias list                                                        # find a
 hrvst alias create "$ALIAS" --project_id "$PROJECT_ID" --task_id "$TASK_ID"   # once per project/task pair
 ```
 
-## Start a timer from a past time, or log an entry with start and end times
+## Start a timer from a past time, or log an entry with start and end times (24-hour)
 
 ```sh
 hrvst time-entries create --project_id "$PROJECT_ID" --task_id "$TASK_ID" --spent_date "$DATE" --notes "$NOTES" --fields id,is_running   # -> $ENTRY_ID
@@ -56,7 +56,7 @@ hrvst time-entries update --time_entry_id "$ENTRY_ID" --started_time "$START" --
 hrvst time-entries update --time_entry_id "$ENTRY_ID" --ended_time "$END"   # only to close it at a past time; omit to keep the timer running
 ```
 
-The account tracks start/end times, so `create --hours` is ignored and the entry starts as a running timer at the current time. `create` has no start/end flags; set them with `update` (format like `1:17am`; Harvest echoes 24-hour times such as `1:17`). After `--ended_time`, the entry stops running and its hours come from start to end. `hrvst alias list` maps an alias to `$PROJECT_ID`/`$TASK_ID`. Verified end to end, including closing with `--ended_time`.
+The account tracks start/end times, so `create --hours` is ignored and the entry starts as a running timer at the current time. `create` has no start/end flags; set them with `update`. Always use 24-hour times (`22:45`, `23:41`), which Harvest accepts and echoes; the user works in 24-hour time. For the current time use `date '+%H:%M'`. A 12-hour time without am/pm is read as morning, which gave a 12.93-hour entry once. After `--ended_time`, the entry stops running and its hours come from start to end. `hrvst alias list` maps an alias to `$PROJECT_ID`/`$TASK_ID`. Verified end to end, including closing with `--ended_time`.
 
 ## Note on help output
 
