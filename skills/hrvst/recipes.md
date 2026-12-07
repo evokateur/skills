@@ -52,11 +52,10 @@ hrvst alias create "$ALIAS" --project_id "$PROJECT_ID" --task_id "$TASK_ID"   # 
 
 ```sh
 hrvst time-entries create --project_id "$PROJECT_ID" --task_id "$TASK_ID" --spent_date "$DATE" --notes "$NOTES" --fields id,is_running   # -> $ENTRY_ID
-hrvst time-entries update --time_entry_id "$ENTRY_ID" --started_time "$START" --fields id,started_time,hours,is_running
-hrvst time-entries update --time_entry_id "$ENTRY_ID" --ended_time "$END"   # only to close it at a past time; omit to keep the timer running
+hrvst time-entries update --time_entry_id "$ENTRY_ID" --started_time "$START" --ended_time "$END" --fields id,spent_date,started_time,ended_time,hours,is_running   # omit --ended_time to keep the timer running
 ```
 
-The account tracks start/end times, so `create --hours` is ignored and the entry starts as a running timer at the current time. `create` has no start/end flags; set them with `update`. Always use 24-hour times (`22:45`, `23:41`), which Harvest accepts and echoes; the user works in 24-hour time. For the current time use `date '+%H:%M'`. A 12-hour time without am/pm is read as morning, which gave a 12.93-hour entry once. After `--ended_time`, the entry stops running and its hours come from start to end. `hrvst alias list` maps an alias to `$PROJECT_ID`/`$TASK_ID`. Verified end to end, including closing with `--ended_time`.
+The account tracks start/end times, so `create --hours` is ignored and the entry starts as a running timer at the current time. `create` has no start/end flags; set them with `update`. Always use 24-hour times (`22:45`, `23:41`), which Harvest accepts and echoes; the user works in 24-hour time. For the current time use `date '+%H:%M'`. A 12-hour time without am/pm is read as morning, which gave a 12.93-hour entry once. After `--ended_time`, the entry stops running and its hours come from start to end. `hrvst alias list` maps an alias to `$PROJECT_ID`/`$TASK_ID`. Verified end to end, including setting both times in one `update` (it returned the right start, end and hours, with `is_running: false`).
 
 ## Note on help output
 
