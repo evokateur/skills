@@ -2,6 +2,12 @@
 
 Prerequisite: in the Claude Code sandbox, `hrvst` fails with "fetch failed" because Node's built-in `fetch` ignores the sandbox's `HTTPS_PROXY`. On Node 24.5+ or 22.21+, setting `NODE_USE_ENV_PROXY=1` in the `env` block of `~/.claude/settings.json` fixes it, and `NO_UPDATE_NOTIFIER=1` silences the "update check failed" box (the sandbox blocks writes to `~/.config`). Check with `echo $NODE_USE_ENV_PROXY` and `node --version`. With both set, `hrvst` runs sandboxed and can be piped and chained. The sandbox still blocks writes to `~/.hrvst/`, so some commands (seen with `alias list`) print their output and then fail with `EPERM … session.json`. API writes (`time-entries create`/`update`) worked regardless. In auto mode, API calls also need `api.harvestapp.com` in the command's `allowed_domains`; `alias list` is local and needs no network. Use `--fields` (dotted paths such as `task.name` work) and `--output json|table` to shape the output.
 
+## CLI behavior that `--help` doesn't show
+
+- The timer commands (`start`, `log`, `note`, `stop`) and `open` fill missing input with interactive prompts, which hang an agent. Give them complete input: an alias or `--project_id`/`--task_id`, notes through `--notes`, and a page for `open` (`hrvst open time`). `note` and `stop` also prompt when several timers are running; check first with `hrvst time-entries list --is_running true`. Resource commands such as `time-entries create` exit with an error instead.
+- When `projects list` or `tasks list` returns a 403, `hrvst users project-assignments me` lists your projects with their task assignments without admin rights. Report any other 403 as the missing permission.
+- When API calls fail unexpectedly, `hrvst status` checks Harvest's service health without auth. In auto mode it needs `www.harveststatus.com` in `allowed_domains`. Verified.
+
 ## Check the last time entry
 
 ```sh
@@ -34,7 +40,7 @@ The task must already be assigned to the entry's project (add `--project_id` to 
 ```sh
 hrvst log "$HOURS" --project_id "$PROJECT_ID" --task_id "$TASK_ID" --notes "$NOTES"
 ```
-Preferred way to record a finished amount of time. Provided by the user; syntax checked against `--help`, not yet run.
+Preferred way to record a finished amount of time. It logs today only: the entry ends now and starts `$HOURS` earlier (per `src/commands/log-time.ts`). For another date or other times, use the start/end recipe below. Provided by the user; syntax checked against `--help`, not yet run.
 
 An alias can replace `--project_id`/`--task_id`.
 ```sh
