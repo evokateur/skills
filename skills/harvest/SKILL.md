@@ -1,5 +1,5 @@
 ---
-name: hrvst
+name: harvest
 description: Use the hrvst CLI for Harvest operations or questions about how to perform them. Reuse and maintain command recipes as requests come in.
 ---
 
