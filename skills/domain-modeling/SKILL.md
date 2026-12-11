@@ -24,7 +24,7 @@ projects/<project>/
 
 Note names are lower kebab-case, following the vault convention.
 
-If a `glossary-map` note exists in `projects/<project>/`, the project has multiple contexts. The map points to where each one lives:
+If a `glossary-map` note exists in `projects/<project>/`, the project has multiple [bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. The map points to where each one lives:
 
 ```
 projects/<project>/

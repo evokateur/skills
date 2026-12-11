@@ -11,6 +11,8 @@ If the first argument is `load`, load a handoff (below). Otherwise, write one.
 
 Write a handoff note summarising the current conversation so a fresh agent can continue the work. Save it through the Obsidian connector as `areas/dev/agents/handoffs/<yyyy-mm-dd-hhmm>-<slug>.md`, with the current working directory as `source` in its frontmatter. Finish by giving the user the note's path.
 
+Start the note with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+
 Include a "suggested skills" section in the note, naming which skills the next agent should call the Skill tool for.
 
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead. The next agent may start on another machine or in another directory, so flag any reference to temp files or uncommitted work.
