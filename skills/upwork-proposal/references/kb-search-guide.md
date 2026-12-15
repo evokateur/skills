@@ -1,71 +1,60 @@
+# Searching the freelancer's knowledge base
 
-# KB Search Guide
+## Get oriented before searching
 
-## Overview
+Use `rag_list_documents` with `limit=100` and follow any `next_offset`.
+Use the returned source paths and document IDs as a working project list.
+Pass a listed document's `id` as `document_id` to `rag_get_document`.
 
-The RAG knowledge base contains project documentation derived from written
-sources — git history, code ownership, file structure, and authored notes.
-It reflects only what has been documented, not the full scope of the user's
-experience. If a search returns weak results for something the user knows they
-have experience with, ask before declaring a gap.
+- Read the profile in `developers/*.md` for the freelancer's specializations
+  and employment history. Use these to guide company and project searches.
+- `companies/*.md` describes roles, progression, and key projects at each
+  employer. Use these summaries to identify promising work.
+- `projects/*.md` includes personal projects, work for employers, and
+  open-source contributions. Scan the full listing for leads, including
+  projects absent from company summaries.
 
-## Score Interpretation
+## Build queries from the posting
 
-- **≥ 0.70** — reliably on-topic, use with confidence
-- **0.65–0.70** — borderline, read carefully before citing
-- **< 0.65** — treat with skepticism; may be tangentially related or noise
+Run two to four focused `rag_search_knowledge` queries to start. Use the
+posting's language and terms from the KB and the user's existing context.
 
-## Query Strategy
+1. Combine the core deliverable with its domain or constraints. For example,
+   a posting for a bilingual annual report might suggest `annual report
+   bilingual layout print production`.
+2. Search separately for a decisive requirement that could get lost in
+   the broader query, such as `accessible PDF tagging reading order`.
+3. Follow leads from the user's context, such as a project name paired
+   with the relevant task. Check for concrete responsibilities and outcomes.
+4. For weak results, try synonyms or an analogous deliverable. A related
+   example can demonstrate transferable skills without establishing direct
+   experience.
 
-**Specific combined queries outperform broad single terms.**
+## Check each promising result
 
-Good: `"WordPress plugin PHP integration"`
-Poor: `"WordPress"`
+Read the relevant passage and open the source when a snippet lacks context.
+Use relevance scores to prioritize reading. A high score alone says nothing
+about the freelancer's role, proficiency, or results.
 
-Good: `"ACH file generation NACHA payment processing"`
-Poor: `"payments"`
+Read the project frontmatter and contribution details to establish context.
 
-**Lead with the noun that names the capability**, followed by the technology
-or domain context. Avoid verbs and generic qualifiers.
+- `is_personal: true` identifies personal work. Check what the freelancer
+  built and how it was used before claiming solo ownership or production use.
+- For work with an `employer_id`, match it to `company_id` in the company
+  note. Check the freelancer's role at the time and distinguish their
+  contribution from the team's deliverable.
+- `is_oss_contribution: true` identifies open-source contributions. Describe
+  the contributed work without implying ownership of the whole project.
 
-## Recommended Search Pattern
+Missing employer information alone does not establish personal work.
+Evaluate each example against the requirement. A personal project can
+demonstrate a skill directly, while a requirement for paid experience
+needs evidence of paid work.
 
-For each proposal, run 2–4 searches:
+Keep a short source reference and the specific fact it supports for the
+assessment. If sources disagree, check dates, scope, and any explicit
+correction from the user. Flag unresolved claims as questions in the
+assessment and exclude them from the evidence recommended for the proposal.
 
-1. **Primary domain search** — the core capability the posting asks for
-   (e.g. `"REST API third-party integration PHP"`)
-
-2. **WordPress/platform search** — if the posting names a specific platform
-   (e.g. `"WordPress plugin Symfony integration"`)
-
-3. **Secondary skills** — other named requirements
-   (e.g. `"OAuth authentication middleware"`)
-
-4. **Gap verification** — if a gap is suspected, search for it before
-   declaring it (e.g. `"Vue.js frontend"` to confirm absence)
-
-## Project Source Files
-
-Key project documents in the KB (for reference when interpreting results):
-
-- `projects/eibofli.md` — Symfony + WordPress portal, benefits administration
-- `projects/empty-wordpress.md` — WordPress project template, WP-CLI, Composer
-- `projects/zenith.md` — Multi-tenant Laravel benefits API
-- `projects/natremit.md` — National remittance processing, ACH generation
-- `projects/remiton.md` — Remittance portal, ACH, legacy SQL Server
-- `projects/ibew701.md` — Union management system, Symfony, financial logic
-- `projects/lineco-api.md` — Symfony API Platform, legacy DB integration
-- `projects/ctww-api.md` — Laravel API, Auth0, HealthSparq integration
-- `projects/bacportal.md` — Union portal, dual-database architecture
-- `projects/bac-api.md` — Slim Framework REST API, mobile backend
-
-## Caution: KB Accuracy
-
-Project write-ups should be treated as documentation, not ground truth.
-Incidental dependencies (e.g. a package pulled in transitively) may appear
-in KB results without reflecting genuine expertise. If a result seems
-surprising, verify with the user before citing it in the proposal.
-
-A confirmed hallucination (Vue.js in one project write-up) has been flagged —
-treat any frontend framework mentions with particular skepticism unless
-the user confirms.
+A search that finds nothing leaves the question open. Check what the user
+has already shared before asking about anything that still affects the decision.

@@ -1,72 +1,69 @@
-
 # Proposal Notes Template
 
-## Structure
-
-The proposal-notes.md note is the plan artifact for a proposal. It should be
-written to be useful *during* the proposal submission process — a reference
-document the user can keep open while filling out the Upwork form.
-
----
+Write these notes for the freelancer. Keep sources and uncertainties here.
+Give instructions for what to write and leave the wording to the freelancer.
+Omit inapplicable fields. Use the full vault path to the posting directory
+in the link below. Add a separate link to the client's original posting
+only if you have verified which note contains it.
 
 ```markdown
 # Proposal Notes
 
-[[content|Original job posting]]
+[[<posting directory>/job-posting|Structured job posting]]
+
+## Fit Assessment
+
+**Recommendation** — [Apply, clarify first, or pass. Give the decisive reason.]
+
+**Client outcome** — [What the client needs delivered and how they define success.]
+
+**Source discrepancies** — [If the analysis missed or misstated something
+material, identify the client's actual instruction and its effect on fit
+or what the freelancer should cover.]
+
+| Requirement | Fit | Contribution and outcome | Source |
+| --- | --- | --- | --- |
+| [Must-have or preference] | [Direct, transferable, confirmed gap, or unknown] | [What the freelancer did and what remains unproven] | [KB document, CV entry, or supplied context] |
+
+**Open questions** — [What could change the decision? Who can clarify it?]
 
 ## Key Points
 
-**Positioning:** [One or two sentences: what is the core argument for fit,
-and what is the differentiator that sets this candidacy apart from generic
-PHP/API applicants.]
+**Positioning** — [Strongest supported reason to choose this freelancer.]
 
-**What to lead with:** [The specific capability or project type that most
-directly maps to the posting's core need.]
+**What to lead with** — [Specific work that best demonstrates fit.]
 
-**Tone:** [Brief characterisation: technical peer / capable contractor /
-specialist. Any specific register notes.]
+**Tone** — [Freelancer's stated voice and any instructions from the posting.]
 
-**Rate:** [If pricing below experience level — why, and how it's contextualised
-in the cover letter. If a client asks directly, what's the honest framing.]
+**Rate and availability** — [Compare known terms with the client's constraints.]
 
-**Budget/scope anomaly:** [If present — describe the anomaly and the strategy
-for addressing it (e.g. discovery milestone).]
+**Budget and scope** — [Flag mismatches or assumptions and how to resolve them.]
 
-**Milestone strategy:** [If applicable — milestone title, what it delivers,
-why it's the right first step, and where the framing belongs (terms field,
-not cover letter).]
-
-### Suggested milestone field wording
-
-[Paste the exact text to put in Upwork's milestone/terms field, if applicable.]
+**Milestone strategy** — [First deliverable, what it resolves, and which
+details to include in the terms field.]
 
 ## Relevant Projects
 
-[For each relevant project: name, one-line description, then bullet points
-of specific capabilities demonstrated that map to the posting's requirements.
-Draw from KB research. Be specific — file names, patterns, and line counts
-are more convincing than generalities.]
+[For each example, record the project context (personal, employer, or
+open source) where known. Connect the freelancer's own contribution and
+results to the client's needs. Note any limits on what the example proves.]
 
-## Form and Content of Cover Letter
+## Proposal Writing Assignment
 
-**Shape:** [Describe the paragraph structure and what each paragraph does.]
+**Structure** — [Recommend the order and total length. Explain why this
+sequence fits the client's priorities and application instructions.]
 
-### Cover Letter Draft
+**Separate fields** — [Identify any required answers, samples, or terms
+that belong elsewhere in the application and what each should cover.]
 
----
+### Paragraph [number] — [Purpose and suggested sentence count]
 
-[Draft in flowing prose, no headers or bullets. Written to the rules in
-cover-letter-guide.md.]
+[Repeat for each paragraph or required response, in reading order.]
 
----
+- **Client concern** — [Specific requirement, outcome, or risk to address.]
+- **Points in order** — [Name the exact facts, actions, or next step to
+  include. Explain the connection to this job.]
+- **Evidence** — [Identify the supporting project, contribution, result,
+  and source where relevant.]
+- **Limits** — [Flag what to verify, qualify, or omit and why.]
 ```
-
-## Notes on Use
-
-- The draft is a starting point, not a final product. The user will refine it
-  before submitting.
-- When updating the note after iteration (rate line added, milestone strategy
-  added, etc.), always read the current note first and update in place rather
-  than rewriting from scratch.
-- The `[[content|Original job posting]]` link should always be the first line
-  after the title — it provides one-click access to the source material.
