@@ -1,122 +1,111 @@
 ---
 name: upwork-proposal
 description: >-
-  Use when the user wants to plan, draft, or iterate on a proposal for an Upwork
-  job posting. The user will reference a posting by URI (e.g.
-  `job-postings/cat-butt`), which corresponds to a folder under
-  `areas/job-search/cv-joint/` in the vault. Produces a `proposal-notes.md`
-  artifact through collaborative iteration, drawing on KB project research and
-  the user's master CV.
+  Evaluate the user's fit for an Upwork job using the posting, available
+  context, and RAG searches of their knowledge base. Use when deciding
+  whether to apply, identifying relevant experience, or planning what the
+  freelancer should write for a cv-joint posting in the Obsidian vault.
 ---
 
-# Upwork Proposal Skill
+# Upwork Proposal
 
-## Situation
+The user is the freelancer considering the job and the developer whose
+experience the knowledge base (KB) documents. Address them directly in
+the assessment and proposal notes.
 
-The user is a backend developer (Wesley Hinkle) building a freelance presence
-on Upwork. For each job posting they want to apply to, the goal is to produce
-an effective proposal — one that honestly represents their experience, leads
-with the strongest evidence of fit, and is calibrated to the specific posting
-rather than generic.
+Use relevant background already available in the conversation or application
+context, including the user's experience, preferences, and constraints.
+Avoid asking them to repeat known details. Treat inferences as leads to
+verify before relying on them.
 
-The user will give a URI in the form of `job-postings/<identifier>`
+## Open the posting in Obsidian
 
-Job posting notes will be in the Obsidian vault under:
+Use the Obsidian connector for all vault reads and writes. The `cv-joint`
+data directory is `areas/job-search/cv-joint/`. Resolve the supplied posting
+URI relative to that directory. For example, `job-postings/<identifier>`
+maps to `areas/job-search/cv-joint/job-postings/<identifier>/`. Preserve
+any location segment in the URI, such as `applied/` or `archived/`.
 
-    areas/job-search/cv-joint/<uri>
+1. Use `list_directory` on the posting directory. If the URI is missing or
+   ambiguous, locate the posting under `job-postings/` or ask for its URI.
+2. Use `read_note` to read `job-posting.md` first. It is cv-joint's Markdown
+   rendering of the structured record an agent extracted from the client's
+   original posting. If it is missing, verify the directory and report the
+   missing record before relying on other material.
+3. Always check the directory listing for the original posting. Read likely
+   notes and verify from their contents that they reproduce the client's
+   posting for this job. The filename is arbitrary. If you cannot identify
+   the original, proceed with `job-posting.md` alone.
 
-The vault directory contains some or all of:
+If the connector is unavailable, report the access problem. Do not use
+direct filesystem access or the cv-joint CLI as a fallback.
 
-- `job-posting.md` — a structured analysis of the posting, produced by an
-  agent based on the original job posting content. Useful as a checklist of
-  extracted requirements and keywords.
-- `content.md` — **the original job posting text.** May be more reliable
-  than the LLM generated structured analysis.
+## Understand the job
 
-The user's experience is documented in a RAG knowledge base of project write-ups.
-The KB reflects only what has been documented — it is not exhaustive. The user
-may have relevant experience not yet captured there.
+When the original is available, read it in full and compare it with
+`job-posting.md` before searching the KB. Look for omitted deliverables,
+misread constraints, preferences treated as mandatory, and application
+instructions or screening questions the analysis missed.
 
-## Goal
+Give the client's words priority. Flag material differences in the assessment
+and explain how they affect the recommendation or proposal. Use the corrected
+requirements for KB searches, the fit assessment, and the writing assignment.
 
-Produce a `proposal-notes.md` note in the posting directory — a plan document
-the user can reference while filling out the Upwork proposal form. The note is
-the artifact of a collaborative planning conversation, not the output of an
-autonomous generation pipeline.
+Identify the client's desired outcome, deliverables, mandatory requirements,
+preferences, and practical constraints such as budget and deadline. Separate
+explicit requirements from inferred needs.
 
-The note should contain (see `references/proposal-notes-template.md`):
+## Find evidence
 
-- **Key Points** — positioning rationale, primary differentiator, tone, rate
-  strategy if applicable, budget/scope anomaly and milestone strategy if
-  applicable
-- **Relevant Projects** — drawn from KB research, with specific detail mapping
-  each project's capabilities to the posting's requirements
-- **Form and Content of Cover Letter** — structural decisions and paragraph
-  shape
-- **Cover Letter Draft** — flowing prose, written to the rules in
-  `references/cover-letter-guide.md`
+1. Read the master CV at `areas/job-search/yaml-cv.md` through Obsidian
+   when available. Use the CV, portfolio, and existing context to identify
+   relevant experience and questions to investigate in the KB.
+2. Use the RAG tool to search the freelancer's KB even when the available
+   background looks sufficient. Follow the [KB search guide](references/kb-search-guide.md).
+   First list the KB documents to identify personal projects, work for
+   employers, and open-source contributions. Then search for the core
+   deliverable and check decisive requirements against the freelancer's work.
+3. Combine both sources. For each material requirement, identify what the
+   freelancer personally did, the result where known, and where the evidence
+   came from. Keep relevant experience supplied in context even if the KB
+   omits it. Flag conflicts that could change the recommendation.
 
-A tailored **yaml-cv.md** may also be produced if the user wants one.
-The note `areas/job-search/yaml-cv.md` contains the base CV.
+If the RAG tool or the intended KB is unavailable, say so and give a
+provisional assessment from the available evidence. If there's no attributable
+background, describe what the job requires and ask for a source of experience
+before judging fit.
 
-    Write to: areas/job-search/cv-joint/job-postings/<identifier>/yaml-cv.md
+## Assess fit
 
-See `references/yaml-cv-tailoring-guide.md` for field-by-field guidance.
+Lead with a recommendation to apply, clarify first, or pass. Explain what
+drives it and what could change it. Prioritize the client's essential needs
+over the number of matching keywords.
 
-## On Loading This Skill
+- Map each decisive requirement to **direct experience**, **transferable
+  experience**, a **confirmed gap**, or **unknown**. For transferable work,
+  explain both the overlap and what remains unproven. Cite the relevant
+  source briefly, such as a project note, CV entry, or user statement.
+- Treat missing evidence as unknown. Ask focused questions when an answer
+  could change the decision or support a material claim.
+- Separate ability to deliver from whether the terms suit the freelancer.
+  Compare the posting with known rates, availability, and preferences only
+  where supplied. Flag unclear scope or budget assumptions.
 
-When invoked with `/upwork-proposal <uri>`, do the following before responding:
+For a fit check, stop here. Update the assessment as new evidence arrives.
 
-1. **List the posting directory** to see which input files are present:
-   `obsidian:list_directory → areas/job-search/cv-joint/job-postings/<identifier>/`
+## Plan the proposal when requested
 
-2. **Read the posting files** — `content.md` first, then `job-posting.md` if
-   present. Read both the [[areas/job-search/yaml-cv|master CV]] and the
-   [[geekpay-laravel-backend-developer/proposal-notes|GeekPay tone reference]].
+The freelancer writes the **proposal**, their message to the client. Your
+deliverable is **proposal notes** with a detailed writing assignment. Address
+the freelancer directly. Do not write the proposal, sample sentences, or
+fill-in-the-blank copy.
 
-3. **Search the KB** for relevant projects using requirements drawn from
-   `content.md` as the primary source, cross-referenced against
-   `job-posting.md`. Run 2–4 searches. See `references/kb-search-guide.md`
-   for query strategy and score interpretation.
-
-4. **Generate a tentative draft** of the proposal-notes note — your best
-   current read of the positioning, relevant projects, and cover letter shape,
-   based on what you've read. Make it concrete and specific; the user will
-   steer from here. Flag anything uncertain or requiring user confirmation
-   rather than glossing over it.
-
-The conversation that follows is the planning process. Update the note
-iteratively as the user gives feedback. Always read the current note before
-writing to it.
-
-## Key Principles
-
-**content.md is ground truth.** When the structured analysis in job-posting.md
-conflicts with or adds to what's in content.md, flag it rather than accepting
-it silently.
-
-**The KB is not exhaustive.** Weak search results don't mean a gap exists —
-ask the user before declaring one. Verify surprising results (especially
-frontend framework mentions) before citing them.
-
-**Honest gaps, handled well.** A gap that is load-bearing for the role should
-be acknowledged in the cover letter in a way that strengthens rather than
-weakens the candidacy (see GeekPay as the canonical example). Minor gaps are
-usually better left unmentioned.
-
-**The cover letter is not a CV summary.** It makes an argument; the CV provides
-evidence. Flowing prose, no bullets or headers, formal register. See
-`references/cover-letter-guide.md`.
-
-**Milestone strategy belongs in the terms field.** If the posting has a budget
-anomaly or vague scope, a discovery milestone is often the right approach —
-but that framing goes in Upwork's dedicated terms field, not the cover letter.
-
-## Reference Files
-
-Load as needed — not all at once:
-
-- `references/proposal-notes-template.md` — canonical structure for the artifact
-- `references/cover-letter-guide.md` — form rules, structure, what goes where
-- `references/yaml-cv-tailoring-guide.md` — field-by-field CV tailoring logic
-- `references/kb-search-guide.md` — RAG query strategies and score guidance
+- Use the [proposal notes template](references/proposal-notes-template.md)
+  and the Obsidian connector to create or update `proposal-notes.md` in
+  the resolved posting directory. Read existing notes before updating them
+  in place and preserve the user's edits. Leave the freelancer's `proposal.md`
+  and cv-joint's posting records untouched.
+- Follow the [proposal guide](references/proposal-guide.md) to plan each
+  paragraph's purpose, content, and supporting evidence. If the freelancer
+  shares their own text, give specific feedback without rewriting it.
+- For a tailored YAML CV, follow the [CV tailoring guide](references/yaml-cv-tailoring-guide.md).
