@@ -1,8 +1,6 @@
 # Proposal Notes Template
 
-Write these notes for the freelancer. Keep sources and uncertainties here.
-Give instructions for what to write and leave the wording to the freelancer.
-Omit inapplicable fields. Use the full vault path to the posting directory
+Keep sources and uncertainties here. Omit inapplicable fields. Use the full vault path to the posting directory
 in the link below. Add a separate link to the client's original posting
 only if you have verified which note contains it.
 
