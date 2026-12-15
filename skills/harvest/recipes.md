@@ -6,6 +6,7 @@ Prerequisite: in the Claude Code sandbox, `hrvst` fails with "fetch failed" beca
 
 - The timer commands (`start`, `log`, `note`, `stop`) and `open` fill missing input with interactive prompts, which hang an agent. Give them complete input: an alias or `--project_id`/`--task_id`, notes through `--notes`, and a page for `open` (`hrvst open time`). `note` and `stop` also prompt when several timers are running; check first with `hrvst time-entries list --is_running true`. Resource commands such as `time-entries create` exit with an error instead.
 - When `projects list` or `tasks list` returns a 403, `hrvst users project-assignments me` lists your projects with their task assignments without admin rights. Report any other 403 as the missing permission.
+- "Your authentication token is either expired or invalid" means the login has lapsed, not that the sandbox blocked the call. `hrvst login` is interactive, so ask the user to run `! hrvst login`, then retry.
 - When API calls fail unexpectedly, `hrvst status` checks Harvest's service health without auth. In auto mode it needs `www.harveststatus.com` in `allowed_domains`. Verified.
 
 ## Check the last time entry
