@@ -57,9 +57,11 @@ explicit requirements from inferred needs.
 
 ## Find evidence
 
-1. Read the master CV at `areas/job-search/yaml-cv.md` through Obsidian
-   when available. Use the CV, portfolio, and existing context to identify
-   relevant experience and questions to investigate in the KB.
+1. Read a base CV through Obsidian when available: the `curriculum-vitae.md`
+   note of a CV under `areas/job-search/cv-joint/cvs/`. Ask which one if the
+   conversation doesn't already name it, and use the same CV for tailoring.
+   Use the CV, portfolio, and existing context to identify relevant
+   experience and questions to investigate in the KB.
 2. Use the RAG tool to search the freelancer's KB even when the available
    background looks sufficient. Follow the [KB search guide](references/kb-search-guide.md).
    First list the KB documents to identify personal projects, work for
