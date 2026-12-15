@@ -64,6 +64,16 @@ hrvst time-entries update --time_entry_id "$ENTRY_ID" --started_time "$START" --
 
 The account tracks start/end times, so `create --hours` is ignored and the entry starts as a running timer at the current time. `create` has no start/end flags; set them with `update`. Always use 24-hour times (`22:45`, `23:41`), which Harvest accepts and echoes; the user works in 24-hour time. For the current time use `date '+%H:%M'`. A 12-hour time without am/pm is read as morning, which gave a 12.93-hour entry once. After `--ended_time`, the entry stops running and its hours come from start to end. `hrvst alias list` maps an alias to `$PROJECT_ID`/`$TASK_ID`. Verified end to end, including setting both times in one `update` (it returned the right start, end and hours, with `is_running: false`).
 
+## Stop the running timer
+
+```sh
+hrvst time-entries list --is_running true --fields id,spent_date,started_time,hours,notes,project.name,task.name --output json
+hrvst stop
+hrvst time-entries list --per_page 1 --fields id,started_time,ended_time,hours,is_running --output json   # confirm is_running: false
+```
+
+Check for running timers first: with exactly one, `hrvst stop` stops it without prompting and prints the stopped entry. With several, it prompts (see the general notes). A timer started before midnight keeps its original `spent_date`, and its hours run across midnight. Verified end to end.
+
 ## Note on help output
 
 In zsh, `hrvst $cmd --help` with a multi-word `$cmd` doesn't split and prints top-level help; use `${=cmd}` or type the words.
