@@ -79,16 +79,16 @@ For a fit check, stop here.
 
 ## Plan the proposal when requested
 
-The freelancer writes the **proposal**, their message to the client. Your
+The freelancer writes the **cover letter**, their message to the client. Your
 deliverable is **proposal notes** with a detailed writing assignment. Do not
-write the proposal, sample sentences, or fill-in-the-blank copy.
+write the cover letter, sample sentences, or fill-in-the-blank copy.
 
 - Use the [proposal notes template](references/proposal-notes-template.md)
   and the Obsidian connector to create or update `proposal-notes.md` in
   the resolved posting directory. Update existing notes in place and
-  preserve the user's edits. Leave the freelancer's `proposal.md` and
+  preserve the user's edits. Leave the freelancer's `cover-letter.md` and
   cv-joint's posting records untouched.
-- Follow the [proposal guide](references/proposal-guide.md) to plan each
+- Follow the [cover letter guide](references/cover-letter-guide.md) to plan each
   paragraph's purpose, content, and supporting evidence. If the freelancer
   shares their own text, give specific feedback without rewriting it.
 - For a tailored YAML CV, follow the [CV tailoring guide](references/yaml-cv-tailoring-guide.md).

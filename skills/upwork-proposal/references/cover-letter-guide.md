@@ -1,4 +1,4 @@
-# Proposal Writing Assignment
+# Cover Letter Writing Assignment
 
 Give the freelancer a plan specific enough that they can concentrate on
 wording. Make the editorial decisions in the notes. Explain why the chosen
@@ -8,7 +8,7 @@ structure and evidence fit this client.
 
 Start with the posting's instructions. Account for required questions,
 samples, formatting, and length limits. Identify what belongs in separate
-application fields so the freelancer can avoid repeating it in the proposal.
+application fields so the freelancer can avoid repeating it in the cover letter.
 
 Recommend the order, approximate length, and tone. By default, aim for a
 concise, professional message the client can read in under a minute.
@@ -49,6 +49,6 @@ for the client.
 ## Terms and milestones
 
 Keep rates and milestones in the terms field unless the client asks for
-them in the proposal. If unclear scope makes a fixed estimate unreliable,
+them in the cover letter. If unclear scope makes a fixed estimate unreliable,
 consider a discovery milestone. Specify the deliverable, what it would
 resolve, and how it would inform the next estimate.

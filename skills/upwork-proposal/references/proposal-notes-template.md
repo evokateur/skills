@@ -46,7 +46,7 @@ details to include in the terms field.]
 open source) where known. Connect the freelancer's own contribution and
 results to the client's needs. Note any limits on what the example proves.]
 
-## Proposal Writing Assignment
+## Cover Letter Writing Assignment
 
 **Structure** — [Recommend the order and total length. Explain why this
 sequence fits the client's priorities and application instructions.]
