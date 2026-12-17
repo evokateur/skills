@@ -8,6 +8,7 @@
 - [Handoff](https://github.com/evokateur/skills/blob/main/skills/handoff/SKILL.md) (Matt Pocock, adapted)
 - [Improve Codebase Architecture](https://github.com/evokateur/skills/blob/main/skills/improve-codebase-architecture/SKILL.md) (Matt Pocock, adapted)
 - [MCP Builder](https://github.com/evokateur/skills/blob/main/skills/mcp-builder/SKILL.md) (Anthropic)
+- [Obsidian](https://github.com/evokateur/skills/blob/main/skills/obsidian/SKILL.md)
 - [Retro](https://github.com/evokateur/skills/blob/main/skills/retro/SKILL.md) (Matt Pocock, adapted)
 - [Skill Creator](https://github.com/evokateur/skills/blob/main/skills/skill-creator/SKILL.md) (Anthropic)
 - [TDD](https://github.com/evokateur/skills/blob/main/skills/tdd/SKILL.md) (Matt Pocock, adapted)
