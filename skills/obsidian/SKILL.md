@@ -7,6 +7,8 @@ description: Apply and refine personal vault conventions whenever a request, pro
 
 ## Directory structure
 
+Project notes should be in `projects/` + the path of the current git working directory relative to `~/code`, e.g.: `~/code/owner/example` --> `projects/owner/example` 
+
 ## Learn from use
 
 - When the user establishes or corrects a vault convention, update the relevant rule in this file or add one short rule. Tell the user what changed.
