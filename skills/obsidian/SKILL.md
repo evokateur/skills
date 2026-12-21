@@ -7,7 +7,12 @@ description: Apply and refine personal vault conventions whenever a request, pro
 
 ## Directory structure
 
-Project notes should be in `projects/` + the path of the current git working directory relative to `~/code`, e.g.: `~/code/owner/example` --> `projects/owner/example` 
+- Project notes are kept in `projects/` + the relative path of the working directory in `~/code`; e.g. `~/code/owner/example` notes in `projects/owner/example/`
+- The agents file and agent session notes are kept in the `llm-context` sub-directory; the root generally reserved for user-facing notes.
+
+## Writing guide
+
+- Do not write notes from the user's perspective. Try to keep LLM-generated text distinguishable from user written text.
 
 ## Learn from use
 
