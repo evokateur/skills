@@ -10,46 +10,63 @@ install_dirs=(
 
 action=Link
 script_name=link.sh
-if [[ ${1-} == --unlink ]]; then
-    action=Unlink
-    script_name=unlink.sh
-    shift
-fi
+case ${1-} in
+    --unlink)
+        action=Unlink
+        script_name=unlink.sh
+        shift
+        ;;
+    --clean)
+        action=Clean
+        script_name=clean.sh
+        shift
+        ;;
+esac
+
+discover_skills() {
+    local directory
+    for directory in "$1"/*; do
+        [[ -d $directory ]] || continue
+        if [[ -f $directory/SKILL.md ]]; then
+            skills+=("$directory")
+        elif [[ ! -L $directory ]]; then
+            discover_skills "$directory"
+        fi
+    done
+}
 
 resolve_skill() {
-    local selection=$1
+    local selection=$1 source match=
     if [[ $selection == */* || $selection == . || $selection == .. ]]; then
         # Work back to the containing directory if the path ends in a filename.
         while [[ ! -d $selection ]]; do
             selection=$(dirname -- "$selection")
         done
         selection=$(CDPATH= cd -P -- "$selection" && pwd -P) || return 1
-        [[ $selection == "$skills_dir/"* ]] || return 1
-        selection=${selection#"$skills_dir/"}
-        selection=${selection%%/*}
+        for source in "${skills[@]}"; do
+            if [[ $selection == "$source" || $selection == "$source/"* ]]; then
+                printf '%s\n' "$source"
+                return
+            fi
+        done
+        return 1
     fi
 
-    [[ -n $selection && $selection != .* && -f $skills_dir/$selection/SKILL.md ]] || return 1
-    printf '%s\n' "$skills_dir/$selection"
+    for source in "${skills[@]}"; do
+        [[ ${source##*/} == "$selection" ]] || continue
+        if [[ -n $match ]]; then
+            return 2
+        fi
+        match=$source
+    done
+    [[ -n $match ]] || return 1
+    printf '%s\n' "$match"
 }
 
-skills=("$skills_dir"/*)
-if (( $# > 1 )); then
-    printf 'Usage: %s [skill-name-or-path]\n' "$script_name" >&2
-    exit 2
-fi
-if (( $# == 1 )); then
-    if ! selected_skill=$(resolve_skill "$1"); then
-        printf 'Unknown skill: %s\n' "$1" >&2
-        exit 2
-    fi
-    skills=("$selected_skill")
-fi
-
 prompt() {
-    local skill=$1 location=$2
+    local skill=$1 location=$2 choices=${3:-y/n/Y/N}
     while true; do
-        printf '%s %s in %s? [y/n/Y/N] ' "$action" "$skill" "$location" >&2
+        printf '%s %s in %s? [%s] ' "$action" "$skill" "$location" "$choices" >&2
         if ! IFS= read -r answer; then
             printf '\nInput ended while prompting for %s.\n' "$skill" >&2
             exit 1
@@ -69,7 +86,7 @@ apply_answer() {
 
     if [[ $choice == n || $choice == N ]]; then
         printf 'Skipped %s in %s\n' "$skill" "$location"
-    elif [[ $action == Unlink ]]; then
+    elif [[ $action != Link ]]; then
         rm -- "$destination"
         printf 'Removed link for %s in %s\n' "$skill" "$location"
     else
@@ -78,6 +95,46 @@ apply_answer() {
         printf 'Linked %s in %s\n' "$skill" "$location"
     fi
 }
+
+if [[ $action == Clean ]]; then
+    if (( $# != 0 )); then
+        printf 'Usage: %s\n' "$script_name" >&2
+        exit 2
+    fi
+    for directory in "${install_dirs[@]}"; do
+        location="~${directory#"$HOME"}"
+        for destination in "$directory"/*; do
+            [[ -L $destination && ! -e $destination ]] || continue
+            target=$(readlink "$destination") || continue
+            [[ $target == "$skills_dir/"* ]] || continue
+            prompt "${destination##*/}" "$location" y/n
+            [[ ! -e $destination && $(readlink "$destination" 2>/dev/null) == "$target" ]] || continue
+            apply_answer "$destination" "$directory" "$destination" "$location" "$answer"
+        done
+    done
+    exit 0
+fi
+
+if (( $# > 1 )); then
+    printf 'Usage: %s [skill-name-or-path]\n' "$script_name" >&2
+    exit 2
+fi
+
+if (( $# == 0 )); then
+    skills=("$skills_dir"/*)
+else
+    skills=()
+    discover_skills "$skills_dir"
+    if [[ ${skills[0]+set} ]] && selected_skill=$(resolve_skill "$1"); then
+        skills=("$selected_skill")
+    else
+        case $? in
+            2) printf 'Multiple skills named %s. Specify a path.\n' "$1" >&2 ;;
+            *) printf 'Unknown skill: %s\n' "$1" >&2 ;;
+        esac
+        exit 2
+    fi
+fi
 
 for source in "${skills[@]}"; do
     [[ -f $source/SKILL.md ]] || continue
@@ -88,6 +145,9 @@ for source in "${skills[@]}"; do
         destination="$directory/$skill"
         if [[ $action == Unlink ]]; then
             [[ -L $destination ]] || continue
+            if (( $# == 0 )); then
+                [[ $destination -ef $source ]] || continue
+            fi
         else
             [[ ! -e $destination && ! -L $destination ]] || continue
         fi
