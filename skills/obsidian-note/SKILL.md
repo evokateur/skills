@@ -7,12 +7,15 @@ description: Apply and refine personal vault conventions whenever a request, pro
 
 ## Directory structure
 
+- Use lowercase kebab-case for vault note filenames. Keep the title inside the note in natural language.
+
 - Project notes are kept in `projects/` + the relative path of the working directory in `~/code`; e.g. `~/code/owner/example` notes in `projects/owner/example/`
 - The agents file and agent session notes are kept in the `llm-context` sub-directory; the root generally reserved for user-facing notes.
 
 ## Writing guide
 
 - Do not write notes from the user's perspective. Try to keep LLM-generated text distinguishable from user written text.
+- Put each independently runnable command in its own fenced code block for easy copying. Keep compound commands together.
 
 ## Learn from use
 
